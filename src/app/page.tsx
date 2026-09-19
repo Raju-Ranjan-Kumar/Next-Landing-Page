@@ -5,6 +5,7 @@ import BigChallengeSection from "@/components/SolvingBigProblem";
 import IndustryUpdates from "@/components/IndustryUpdates";
 import CapabilitiesSection from "@/components/CapabilitiesEnablers";
 import Features from "@/components/Features";
+import CtaSection from "@/components/CtaSection";
 
 export default function Home() {
   return (
@@ -16,6 +17,7 @@ export default function Home() {
       <IndustryUpdates />
       <CapabilitiesSection />
       <Features />
+      <CtaSection />
     </>
   );
 }

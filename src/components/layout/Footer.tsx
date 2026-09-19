@@ -2,12 +2,13 @@
 
 import type React from "react"
 
-import { motion } from "framer-motion"
-import { useInView } from "framer-motion"
+import { motion, useInView, type Variants } from "framer-motion"
 import { useRef, useState } from "react"
 import { Mail, ArrowRight } from "lucide-react"
+import Link from "next/link"
+import { siteConfig, footerLinks } from "@/lib/constants"
 
-const containerVariants = {
+const containerVariants: Variants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
@@ -18,7 +19,7 @@ const containerVariants = {
   },
 }
 
-const itemVariants = {
+const itemVariants: Variants = {
   hidden: { opacity: 0, y: 20 },
   visible: {
     opacity: 1,
@@ -43,36 +44,37 @@ export default function Footer() {
   }
 
   return (
-    <footer className="bg-black text-gray-300 py-12" ref={ref}>
+    <footer className="relative bg-ink text-gray-300 pt-14 pb-10 overflow-hidden" ref={ref}>
+      <div className="absolute top-0 left-0 right-0 h-px bg-brand-gradient" />
+      <div className="absolute -top-32 right-0 w-[420px] h-[420px] bg-primary-600/10 rounded-full blur-3xl" />
+
       <motion.div
-        className="max-w-7xl mx-auto px-6 space-y-8"
+        className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10"
         variants={containerVariants}
         initial="hidden"
         animate={isInView ? "visible" : "hidden"}
       >
-        <motion.div variants={itemVariants as any}>
+        <motion.div variants={itemVariants} className="max-w-3xl">
           <motion.h2
-            className="text-2xl font-semibold text-white mb-2"
+            className="text-2xl font-semibold text-white mb-3"
             whileHover={{ scale: 1.02 }}
             transition={{ duration: 0.2 }}
           >
-            Instalanes
+            {siteConfig.name}
           </motion.h2>
           <motion.p
-            className="text-sm max-w-3xl"
+            className="text-sm leading-relaxed"
             initial={{ opacity: 0 }}
             animate={isInView ? { opacity: 1 } : { opacity: 0 }}
             transition={{ duration: 0.8, delay: 0.3 }}
           >
-            Instalanes is a Transport management and visibility platform that helps businesses improve their supply
-            chain visibility, collaboration, growth, and efficiency. The platform helps users to manage and track their
-            supply chain, as well as to access performance insights that help teams make better decisions.
+            {siteConfig.description}
           </motion.p>
         </motion.div>
 
         <motion.div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8" variants={containerVariants}>
           {/* Company */}
-          <motion.div variants={itemVariants as any}>
+          <motion.div variants={itemVariants}>
             <motion.h5
               className="font-semibold text-white mb-2"
               whileHover={{ color: "#3B82F6" }}
@@ -80,22 +82,17 @@ export default function Footer() {
             >
               Company
             </motion.h5>
-            <ul className="space-y-1 text-sm">
-              {["About", "Careers", "Terms", "Privacy policy", "Privacy policy for DSignal App"].map((item, index) => (
-                <motion.li
-                  key={index}
-                  whileHover={{ x: 5, color: "#9CA3AF" }}
-                  transition={{ duration: 0.2 }}
-                  className="cursor-pointer"
-                >
+            <ul className="space-y-2 text-sm">
+              {footerLinks.company.map((item, index) => (
+                <li key={index} className="text-gray-400">
                   {item}
-                </motion.li>
+                </li>
               ))}
             </ul>
           </motion.div>
 
           {/* TMS Capabilities */}
-          <motion.div variants={itemVariants as any}>
+          <motion.div variants={itemVariants}>
             <motion.h5
               className="font-semibold text-white mb-2"
               whileHover={{ color: "#3B82F6" }}
@@ -103,22 +100,17 @@ export default function Footer() {
             >
               TMS Capabilities
             </motion.h5>
-            <ul className="space-y-1 text-sm">
-              {["Consulting", "Data analytics", "Business intelligence", "Process automation"].map((item, index) => (
-                <motion.li
-                  key={index}
-                  whileHover={{ x: 5, color: "#9CA3AF" }}
-                  transition={{ duration: 0.2 }}
-                  className="cursor-pointer"
-                >
+            <ul className="space-y-2 text-sm">
+              {footerLinks.capabilities.map((item, index) => (
+                <li key={index} className="text-gray-400">
                   {item}
-                </motion.li>
+                </li>
               ))}
             </ul>
           </motion.div>
 
           {/* Resources */}
-          <motion.div variants={itemVariants as any}>
+          <motion.div variants={itemVariants}>
             <motion.h5
               className="font-semibold text-white mb-2"
               whileHover={{ color: "#3B82F6" }}
@@ -126,22 +118,23 @@ export default function Footer() {
             >
               Resources
             </motion.h5>
-            <ul className="space-y-1 text-sm">
-              {["Blogs", "Partnering", "Pricing - Get Quote", "Pay here"].map((item, index) => (
-                <motion.li
-                  key={index}
-                  whileHover={{ x: 5, color: "#9CA3AF" }}
-                  transition={{ duration: 0.2 }}
-                  className="cursor-pointer"
-                >
-                  {item}
+            <ul className="space-y-2 text-sm">
+              {[
+                { label: "Blogs", href: "/resources/blog" },
+                { label: "Partnering", href: "/resources/partners" },
+                { label: "Pricing - Get Quote", href: "/pricing" },
+              ].map((item) => (
+                <motion.li key={item.label} whileHover={{ x: 5 }} transition={{ duration: 0.2 }}>
+                  <Link href={item.href} className="text-gray-400 hover:text-white transition-colors">
+                    {item.label}
+                  </Link>
                 </motion.li>
               ))}
             </ul>
           </motion.div>
 
           {/* Contact */}
-          <motion.div variants={itemVariants as any}>
+          <motion.div variants={itemVariants}>
             <motion.h5
               className="font-semibold text-white mb-2"
               whileHover={{ color: "#3B82F6" }}
@@ -149,26 +142,28 @@ export default function Footer() {
             >
               Contact us
             </motion.h5>
-            <ul className="space-y-1 text-sm">
-              <motion.li
-                className="flex items-center gap-2 cursor-pointer"
-                whileHover={{ x: 5, color: "#9CA3AF" }}
-                transition={{ duration: 0.2 }}
-              >
-                <Mail size={16} /> contact@instalanes.com
+            <ul className="space-y-2 text-sm">
+              <motion.li whileHover={{ x: 5 }} transition={{ duration: 0.2 }}>
+                <a
+                  href={`mailto:${siteConfig.email.contact}`}
+                  className="flex items-center gap-2 text-gray-400 hover:text-white transition-colors"
+                >
+                  <Mail size={16} /> {siteConfig.email.contact}
+                </a>
               </motion.li>
-              <motion.li
-                className="flex items-center gap-2 cursor-pointer"
-                whileHover={{ x: 5, color: "#9CA3AF" }}
-                transition={{ duration: 0.2 }}
-              >
-                <Mail size={16} /> careers@instalanes.com
+              <motion.li whileHover={{ x: 5 }} transition={{ duration: 0.2 }}>
+                <a
+                  href={`mailto:${siteConfig.email.careers}`}
+                  className="flex items-center gap-2 text-gray-400 hover:text-white transition-colors"
+                >
+                  <Mail size={16} /> {siteConfig.email.careers}
+                </a>
               </motion.li>
             </ul>
           </motion.div>
         </motion.div>
 
-        <motion.div variants={itemVariants as any}>
+        <motion.div variants={itemVariants}>
           <motion.form
             className="flex max-w-md gap-2"
             onSubmit={handleSubscribe}
@@ -177,17 +172,17 @@ export default function Footer() {
           >
             <motion.input
               type="email"
-              placeholder="Enter Email for updates"
+              placeholder="Enter email for updates"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="flex-1 px-4 py-2 bg-black border border-gray-600 rounded text-sm focus:outline-none focus:border-white transition-colors duration-200"
-              whileFocus={{ borderColor: "#3B82F6", scale: 1.02 }}
+              className="flex-1 px-4 py-2.5 bg-white/5 border border-gray-700 rounded-full text-sm text-white placeholder:text-gray-500 focus:outline-none focus:border-primary-400 transition-colors duration-200"
+              whileFocus={{ scale: 1.02 }}
               required
             />
             <motion.button
               type="submit"
-              className="px-4 py-2 bg-gray-700 hover:bg-gray-600 text-white rounded text-sm flex items-center gap-1 disabled:opacity-50"
-              whileHover={{ scale: 1.05, backgroundColor: "#4B5563" }}
+              className="px-5 py-2.5 bg-brand-gradient text-white rounded-full text-sm font-semibold flex items-center gap-1.5 disabled:opacity-50"
+              whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               disabled={isSubscribing}
             >
@@ -204,12 +199,12 @@ export default function Footer() {
 
         <motion.div
           className="text-xs text-gray-500 border-t border-gray-700 pt-4"
-          variants={itemVariants as any}
+          variants={itemVariants}
           initial={{ opacity: 0 }}
           animate={isInView ? { opacity: 1 } : { opacity: 0 }}
           transition={{ duration: 0.6, delay: 0.8 }}
         >
-          Gravity44 / Copyright © 2024 Instalanes.com. All rights reserved.
+          Copyright © {new Date().getFullYear()} Instalanes.com. All rights reserved.
         </motion.div>
       </motion.div>
     </footer>

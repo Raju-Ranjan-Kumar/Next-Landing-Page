@@ -4,23 +4,23 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:ring-2 focus-visible:ring-offset-2",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md transition-all duration-200 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2",
   {
     variants: {
       variant: {
-        primary: "bg-blue-600 text-white hover:bg-blue-700 shadow",
-        default: "bg-blue-600 text-white hover:bg-blue-700 shadow",
-        outline: "border border-gray-300 bg-white text-gray-800 hover:bg-gray-100",
-        ghost: "bg-transparent text-gray-700 hover:bg-gray-100",
-        link: "bg-transparent text-blue-600 underline-offset-4 hover:underline",
+        primary: "bg-primary-600 text-white hover:bg-primary-700 shadow-md shadow-primary-600/20",
+        default: "bg-primary-600 text-white hover:bg-primary-700 shadow-md shadow-primary-600/20",
+        outline: "border border-gray-200 bg-white text-ink hover:bg-gray-50 hover:border-gray-300",
+        ghost: "bg-transparent text-ink hover:bg-gray-100",
+        link: "bg-transparent text-primary-600 underline-offset-4 hover:underline",
         destructive: "bg-red-600 text-white hover:bg-red-700 shadow",
-        secondary: "bg-gray-200 text-gray-900 hover:bg-gray-300",
+        secondary: "bg-gray-100 text-ink hover:bg-gray-200",
         success: "bg-green-600 text-white hover:bg-green-700 shadow",
         warning: "bg-yellow-500 text-white hover:bg-yellow-600 shadow",
         info: "bg-sky-500 text-white hover:bg-sky-600 shadow",
         purple: "bg-purple-600 text-white hover:bg-purple-700 shadow",
         black: "bg-black text-white hover:bg-gray-800 shadow",
-        gradient: "bg-gradient-to-r from-blue-500 to-purple-600 text-white hover:opacity-90 shadow",
+        gradient: "bg-brand-gradient bg-[length:200%_auto] hover:bg-[position:100%_0] text-white shadow-lg shadow-primary-600/25",
         custom: "",
       },
       size: {

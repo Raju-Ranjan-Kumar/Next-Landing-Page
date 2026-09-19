@@ -1,7 +1,6 @@
 "use client"
 
-import { motion } from "framer-motion"
-import { useInView } from "framer-motion"
+import { motion, useInView, type Variants } from "framer-motion"
 import { useRef } from "react"
 import { GiQuicksand } from "react-icons/gi"
 import { SiBuiltbybit, SiArkecosystem } from "react-icons/si"
@@ -30,7 +29,7 @@ const features = [
   { label: "Collaborative Ecosystem", icon: <SiArkecosystem size={24} /> },
 ]
 
-const containerVariants = {
+const containerVariants: Variants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
@@ -41,7 +40,7 @@ const containerVariants = {
   },
 }
 
-const itemVariants = {
+const itemVariants: Variants = {
   hidden: {
     opacity: 0,
     y: 30,
@@ -58,7 +57,7 @@ const itemVariants = {
   },
 }
 
-const headerVariants = {
+const headerVariants: Variants = {
   hidden: { opacity: 0, y: -20 },
   visible: {
     opacity: 1,
@@ -72,28 +71,36 @@ export default function FeaturesSection() {
   const isInView = useInView(ref, { once: true, margin: "-100px" })
 
   return (
-    <section className="py-12 sm:py-20 px-4 bg-white" ref={ref}>
+    <section className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white" ref={ref}>
       <motion.div
         className="max-w-7xl mx-auto text-center mb-12"
-        variants={headerVariants as any}
+        variants={headerVariants}
         initial="hidden"
         animate={isInView ? "visible" : "hidden"}
       >
+        <motion.span
+          className="text-eyebrow text-primary-600 mb-3 inline-block"
+          initial={{ opacity: 0, y: 10 }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
+          transition={{ duration: 0.5 }}
+        >
+          At a Glance
+        </motion.span>
         <motion.h2
-          className="text-2xl md:text-3xl text-gray-900"
+          className="text-ink"
           initial={{ opacity: 0, y: -20 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: -20 }}
           transition={{ duration: 0.6, delay: 0.1 }}
         >
-          FEATURES
+          Features
         </motion.h2>
         <motion.p
-          className="mt-3 text-gray-600 text-sm sm:text-base max-w-xl mx-auto"
+          className="mt-3 text-ink-muted text-sm sm:text-base max-w-xl mx-auto"
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.6, delay: 0.3 }}
         >
-          Instalanes platform makes you standout in front of your Customers by offering
+          Instalanes platform makes you stand out in front of your customers by offering
         </motion.p>
       </motion.div>
 
@@ -106,17 +113,17 @@ export default function FeaturesSection() {
         {features.map((feature, index) => (
           <motion.div
             key={index}
-            variants={itemVariants as any}
+            variants={itemVariants}
             whileHover={{
               scale: 1.05,
               y: -5,
               transition: { duration: 0.2 },
             }}
             whileTap={{ scale: 0.95 }}
-            className="bg-gradient-to-br from-[#f0f4ff] to-[#e5e0fb] rounded-lg px-4 py-6 flex flex-col items-center justify-center text-center hover:shadow-lg transition-all duration-300 cursor-pointer"
+            className="bg-gradient-to-br from-primary-50 to-purple-50 rounded-xl px-4 py-6 flex flex-col items-center justify-center text-center border border-transparent hover:border-primary-200 hover:shadow-card transition-all duration-300 cursor-pointer"
           >
             <motion.div
-              className="text-blue-600 mb-3"
+              className="text-primary-600 mb-3"
               whileHover={{
                 rotate: [0, -10, 10, 0],
                 transition: { duration: 0.5 },
@@ -124,7 +131,7 @@ export default function FeaturesSection() {
             >
               {feature.icon}
             </motion.div>
-            <p className="text-sm font-medium text-gray-800">{feature.label}</p>
+            <p className="text-sm font-medium text-ink">{feature.label}</p>
           </motion.div>
         ))}
       </motion.div>

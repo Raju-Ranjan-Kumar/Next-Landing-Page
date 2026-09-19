@@ -1,101 +1,169 @@
-"use client";
+"use client"
 
-import { ReactTyped } from "react-typed";
+import { motion, type Variants } from "framer-motion"
+import Link from "next/link"
+import { Check, ArrowRight } from "lucide-react"
+import { Button } from "@/components/ui/button"
+
+const plans = [
+  {
+    name: "Basic",
+    description: "For small businesses starting with TMS",
+    price: "$49",
+    period: "/mo",
+    features: ["Core TMS features", "Email support", "1 Admin account", "Up to 50 shipments / mo"],
+    cta: "Get Started",
+    href: "/demo",
+    highlighted: false,
+  },
+  {
+    name: "Pro",
+    description: "For growing transportation businesses",
+    price: "$99",
+    period: "/mo",
+    features: [
+      "All Basic features",
+      "Priority support",
+      "5 Admin accounts",
+      "Unlimited shipments",
+      "Control tower & analytics",
+    ],
+    cta: "Choose Plan",
+    href: "/demo",
+    highlighted: true,
+  },
+  {
+    name: "Enterprise",
+    description: "For large-scale operations",
+    price: "Custom",
+    period: "",
+    features: [
+      "All Pro features",
+      "Dedicated account manager",
+      "Unlimited users",
+      "Custom integrations",
+      "SLA & compliance support",
+    ],
+    cta: "Contact Sales",
+    href: "/contact",
+    highlighted: false,
+  },
+]
+
+const containerVariants: Variants = {
+  hidden: { opacity: 0 },
+  visible: { opacity: 1, transition: { staggerChildren: 0.15 } },
+}
+
+const cardVariants: Variants = {
+  hidden: { opacity: 0, y: 30 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } },
+}
 
 export default function PricePage() {
   return (
-    <div className="relative bg-gradient-to-br from-blue-50 via-white to-blue-100 min-h-screen py-16 px-4 overflow-x-hidden">
-      <div className="max-w-7xl mx-auto text-center">
+    <div className="relative min-h-screen bg-white py-20 sm:py-28 px-4 sm:px-6 lg:px-8 overflow-hidden">
+      <div className="absolute inset-0 bg-brand-gradient-soft opacity-60" />
+      <div className="absolute -top-24 -right-24 w-[340px] h-[340px] bg-primary-200/40 rounded-full blur-3xl animate-blob" />
+      <div className="absolute -bottom-24 -left-24 w-[340px] h-[340px] bg-purple-200/40 rounded-full blur-3xl animate-blob [animation-delay:3s]" />
 
-        {/* Animated Title */}
-        <h1 className="text-4xl md:text-5xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 animate-fadeIn">
-          <ReactTyped
-            strings={["Instalanes TMS - Pricing"]}
-            typeSpeed={50}
-            backSpeed={50}
-            loop={false}
-          />
-        </h1>
+      <div className="relative max-w-7xl mx-auto text-center">
+        <motion.span
+          className="text-eyebrow text-primary-600 mb-3 inline-block"
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+        >
+          Simple, Transparent Pricing
+        </motion.span>
 
-        {/* Subtitle */}
-        <p className="mt-4 text-lg text-gray-600 max-w-2xl mx-auto animate-fadeIn delay-200">
-          Select your scope — Let us know what fits your transportation business process.
-        </p>
+        <motion.h1
+          className="text-ink"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.1 }}
+        >
+          Instalanes TMS <span className="text-gradient">Pricing</span>
+        </motion.h1>
+
+        <motion.p
+          className="mt-4 text-large text-ink-muted max-w-2xl mx-auto"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+        >
+          Select your scope — let us know what fits your transportation business process.
+        </motion.p>
 
         {/* Pricing Cards */}
-        <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
-          
-          {/* Basic Plan */}
-          <div className="bg-white shadow-lg rounded-xl p-8 transform hover:scale-105 hover:shadow-2xl transition duration-500 animate-slideUp">
-            <h2 className="text-2xl font-bold text-blue-600">Basic</h2>
-            <p className="mt-2 text-gray-500">For small businesses starting with TMS</p>
-            <p className="mt-4 text-4xl font-bold text-gray-800">$49<span className="text-lg text-gray-500">/mo</span></p>
-            <ul className="mt-4 text-gray-600 space-y-2">
-              <li>✔ Core TMS features</li>
-              <li>✔ Email support</li>
-              <li>✔ 1 Admin account</li>
-            </ul>
-            <button className="mt-6 px-6 py-2 bg-gradient-to-r from-blue-500 to-purple-500 text-white font-semibold rounded-lg shadow-lg hover:scale-110 hover:shadow-2xl transition-transform duration-500 animate-bounce">
-              Get Started
-            </button>
-          </div>
+        <motion.div
+          className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8 text-left"
+          variants={containerVariants}
+          initial="hidden"
+          animate="visible"
+        >
+          {plans.map((plan) => (
+            <motion.div
+              key={plan.name}
+              variants={cardVariants}
+              whileHover={{ y: -8 }}
+              className={`relative rounded-2xl p-8 flex flex-col transition-shadow ${
+                plan.highlighted
+                  ? "bg-ink text-white shadow-2xl shadow-primary-900/30 lg:scale-[1.03]"
+                  : "bg-white border border-gray-100 shadow-card hover:shadow-card-hover"
+              }`}
+            >
+              {plan.highlighted && (
+                <span className="absolute -top-3 right-8 bg-brand-gradient text-white text-xs font-semibold px-3 py-1 rounded-full shadow-glow">
+                  Most Popular
+                </span>
+              )}
 
-          {/* Pro Plan */}
-          <div className="bg-blue-50 shadow-lg rounded-xl p-8 border-2 border-blue-600 transform hover:scale-105 hover:shadow-2xl transition duration-500 animate-slideUp delay-100">
-            <h2 className="text-2xl font-bold text-blue-600">Pro</h2>
-            <p className="mt-2 text-gray-500">For growing transportation businesses</p>
-            <p className="mt-4 text-4xl font-bold text-gray-800">$99<span className="text-lg text-gray-500">/mo</span></p>
-            <ul className="mt-4 text-gray-600 space-y-2">
-              <li>✔ All Basic features</li>
-              <li>✔ Priority support</li>
-              <li>✔ 5 Admin accounts</li>
-            </ul>
-            <button className="mt-6 px-6 py-2 bg-gradient-to-r from-blue-500 to-purple-500 text-white font-semibold rounded-lg shadow-lg hover:scale-110 hover:shadow-2xl transition-transform duration-500 animate-bounce">
-              Choose Plan
-            </button>
-          </div>
+              <h3 className={plan.highlighted ? "text-white" : "text-ink"}>{plan.name}</h3>
+              <p className={`mt-2 text-sm ${plan.highlighted ? "text-white/70" : "text-ink-muted"}`}>
+                {plan.description}
+              </p>
 
-          {/* Enterprise Plan */}
-          <div className="bg-white shadow-lg rounded-xl p-8 transform hover:scale-105 hover:shadow-2xl transition duration-500 animate-slideUp delay-200">
-            <h2 className="text-2xl font-bold text-blue-600">Enterprise</h2>
-            <p className="mt-2 text-gray-500">For large-scale operations</p>
-            <p className="mt-4 text-4xl font-bold text-gray-800">Custom</p>
-            <ul className="mt-4 text-gray-600 space-y-2">
-              <li>✔ All Pro features</li>
-              <li>✔ Dedicated account manager</li>
-              <li>✔ Unlimited users</li>
-            </ul>
-            <button className="mt-6 px-6 py-2 bg-gradient-to-r from-blue-500 to-purple-500 text-white font-semibold rounded-lg shadow-lg hover:scale-110 hover:shadow-2xl transition-transform duration-500 animate-bounce">
-              Contact Sales
-            </button>
-          </div>
+              <div className="mt-6 flex items-baseline gap-1">
+                <span className={`text-4xl font-bold ${plan.highlighted ? "text-white" : "text-ink"}`}>
+                  {plan.price}
+                </span>
+                {plan.period && (
+                  <span className={`text-lg ${plan.highlighted ? "text-white/60" : "text-ink-muted"}`}>
+                    {plan.period}
+                  </span>
+                )}
+              </div>
 
-        </div>
+              <ul className="mt-6 space-y-3 flex-1">
+                {plan.features.map((feature) => (
+                  <li key={feature} className="flex items-start gap-2.5 text-sm">
+                    <Check
+                      size={16}
+                      className={`mt-0.5 shrink-0 ${plan.highlighted ? "text-primary-300" : "text-primary-600"}`}
+                    />
+                    <span className={plan.highlighted ? "text-white/85" : "text-ink-muted"}>{feature}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }} className="mt-8">
+                <Button
+                  asChild
+                  variant={plan.highlighted ? "primary" : "outline"}
+                  rounded="full"
+                  size="lg"
+                  className={`w-full ${plan.highlighted ? "shadow-glow" : ""}`}
+                >
+                  <Link href={plan.href} className="flex items-center justify-center">
+                    {plan.cta} <ArrowRight size={16} className="ml-2" />
+                  </Link>
+                </Button>
+              </motion.div>
+            </motion.div>
+          ))}
+        </motion.div>
       </div>
-
-      {/* Custom animations via Tailwind */}
-      <style jsx>{`
-        .animate-fadeIn {
-          animation: fadeIn 1s ease forwards;
-        }
-        .animate-slideUp {
-          opacity: 0;
-          transform: translateY(20px);
-          animation: slideUp 0.8s ease forwards;
-        }
-        .animate-slideUp.delay-100 {
-          animation-delay: 0.1s;
-        }
-        .animate-slideUp.delay-200 {
-          animation-delay: 0.2s;
-        }
-        @keyframes fadeIn {
-          to { opacity: 1; }
-        }
-        @keyframes slideUp {
-          to { opacity: 1; transform: translateY(0); }
-        }
-      `}</style>
     </div>
-  );
+  )
 }
